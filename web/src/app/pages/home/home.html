@@ -1,1 +1,25 @@
-<h1 class="text-2xl font-bold text-slate-800">Livros</h1>
+<h1 class="font-display text-4xl text-indigo-900 mb-8">Livros</h1>
+
+@if (carregando()) {
+  <p class="text-indigo-700">Carregando...</p>
+} @else if (erro()) {
+  <p role="alert" class="text-red-700">{{ erro() }}</p>
+} @else {
+  <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    @for (livro of livros(); track livro.id) {
+      <article class="bg-white border-2 border-indigo-900 rounded-lg p-5 flex flex-col gap-1 shadow-[4px_4px_0_0_var(--color-indigo-900)]">
+        <span class="self-start text-xs font-bold uppercase tracking-wider bg-amber-400 text-indigo-900 px-2 py-0.5 rounded">
+          {{ livro.genero }}
+        </span>
+        <h2 class="font-bold text-xl text-indigo-900 mt-2">{{ livro.titulo }}</h2>
+        <p class="text-sm text-indigo-700">{{ livro.autor }}</p>
+        <p class="text-xs text-indigo-500">{{ livro.anoPublicacao ?? 'Ano desconhecido' }}</p>
+        <p class="text-sm font-semibold mt-3" [class.text-red-700]="livro.qtdDisponivel === 0">
+          {{ livro.qtdDisponivel === 0 ? 'Indisponível' : livro.qtdDisponivel === 1 ? '1 disponível' : livro.qtdDisponivel + ' disponíveis' }}
+        </p>
+      </article>
+    } @empty {
+      <p class="text-indigo-700">Nenhum livro cadastrado.</p>
+    }
+  </div>
+}
