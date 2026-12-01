@@ -1,6 +1,6 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { LivroModel } from '../../models/livro.model';
-import { LivroService } from '../../service/livro.service';
+import { LivroModel } from '../livros/livro.model';
+import { LivroService } from '../livros/livro.service';
 
 @Component({
   selector: 'app-home',

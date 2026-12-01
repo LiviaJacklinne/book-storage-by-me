@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { LivroModel } from '../models/livro.model';
+import { LivroModel } from './livro.model';
 
 @Injectable({
   providedIn: 'root',

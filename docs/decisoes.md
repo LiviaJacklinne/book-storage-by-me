@@ -22,4 +22,4 @@ porque uso com mais frequencia no meu dia a dia e gosto mais da arquitetura, al�
 - Há autenticação com JWT;
 
 ### Frontend
-
+- No front estruturei o projeto por funcionalidades, geralmente faço por tipo, service, model, page, etc. Dessa vez optei por funcionalidade para aprender um pouco mais sobre essa divisão;
