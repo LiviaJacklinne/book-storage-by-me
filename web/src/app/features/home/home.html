@@ -1,25 +1,64 @@
-<h1 class="font-display text-4xl text-indigo-900 mb-8">Livros</h1>
+<header class="mb-8">
+  <h1 class="text-3xl font-semibold tracking-tight text-foreground">Livros</h1>
+  <p class="mt-1 text-sm text-muted">
+    @if (!carregando() && !erro()) {
+      {{ livros().length }} {{ livros().length === 1 ? 'livro' : 'livros' }} no acervo
+    } @else {
+      Explore o acervo da biblioteca
+    }
+  </p>
+</header>
 
 @if (carregando()) {
-  <p class="text-indigo-700">Carregando...</p>
+  <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true" aria-label="Carregando livros">
+    @for (i of [1, 2, 3, 4, 5, 6]; track i) {
+      <div class="rounded-2xl border border-border bg-surface p-6 animate-pulse">
+        <div class="h-5 w-20 rounded-full bg-border"></div>
+        <div class="mt-5 h-5 w-3/4 rounded bg-border"></div>
+        <div class="mt-2 h-4 w-1/2 rounded bg-border"></div>
+        <div class="mt-8 h-4 w-full rounded bg-border"></div>
+      </div>
+    }
+  </div>
 } @else if (erro()) {
-  <p role="alert" class="text-red-700">{{ erro() }}</p>
+  <div role="alert" class="rounded-2xl border border-danger/30 bg-danger-soft p-5 text-sm text-danger">
+    {{ erro() }}
+  </div>
 } @else {
-  <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+  <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
     @for (livro of livros(); track livro.id) {
-      <article class="bg-white border-2 border-indigo-900 rounded-lg p-5 flex flex-col gap-1 shadow-[4px_4px_0_0_var(--color-indigo-900)]">
-        <span class="self-start text-xs font-bold uppercase tracking-wider bg-amber-400 text-indigo-900 px-2 py-0.5 rounded">
+      <article
+        class="group flex flex-col rounded-2xl border border-border bg-surface p-6
+               transition duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5">
+
+        <span class="self-start rounded-full bg-accent-soft px-2.5 py-1 text-xs font-medium text-accent-soft-foreground">
           {{ livro.genero }}
         </span>
-        <h2 class="font-bold text-xl text-indigo-900 mt-2">{{ livro.titulo }}</h2>
-        <p class="text-sm text-indigo-700">{{ livro.autor }}</p>
-        <p class="text-xs text-indigo-500">{{ livro.anoPublicacao ?? 'Ano desconhecido' }}</p>
-        <p class="text-sm font-semibold mt-3" [class.text-red-700]="livro.qtdDisponivel === 0">
-          {{ livro.qtdDisponivel === 0 ? 'Indisponível' : livro.qtdDisponivel === 1 ? '1 disponível' : livro.qtdDisponivel + ' disponíveis' }}
-        </p>
+
+        <h2 class="mt-4 text-lg font-semibold leading-snug text-foreground group-hover:text-primary transition-colors">
+          {{ livro.titulo }}
+        </h2>
+        <p class="mt-1 mb-6 text-sm text-muted">{{ livro.autor }}</p>
+
+        <div class="mt-auto flex items-center justify-between border-t border-border pt-4 text-sm">
+          <span class="text-muted">{{ livro.anoPublicacao ?? 'Ano desconhecido' }}</span>
+
+          <span class="flex items-center gap-1.5 font-medium"
+                [class.text-success]="livro.qtdDisponivel > 0"
+                [class.text-danger]="livro.qtdDisponivel === 0">
+            <span class="size-2 rounded-full"
+                  [class.bg-success]="livro.qtdDisponivel > 0"
+                  [class.bg-danger]="livro.qtdDisponivel === 0"
+                  aria-hidden="true"></span>
+            {{ livro.qtdDisponivel === 0 ? 'Indisponível' : livro.qtdDisponivel === 1 ? '1 disponível' : livro.qtdDisponivel + ' disponíveis' }}
+          </span>
+        </div>
       </article>
     } @empty {
-      <p class="text-indigo-700">Nenhum livro cadastrado.</p>
+      <div class="col-span-full rounded-2xl border border-dashed border-border bg-surface p-12 text-center">
+        <p class="font-medium text-foreground">Nenhum livro cadastrado</p>
+        <p class="mt-1 text-sm text-muted">Quando houver livros no acervo, eles aparecerão aqui.</p>
+      </div>
     }
   </div>
 }

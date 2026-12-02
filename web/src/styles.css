@@ -1,5 +1,88 @@
 @import 'tailwindcss';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #fafaf9;
+  --surface: #ffffff;
+
+  --foreground: #1e1a4d;
+  --muted: #62748e;
+
+  --border: #e7e5e4;
+  --input: #cad5e2;
+
+  --primary: #4f39f6;
+  --primary-hover: #432dd7;
+  --primary-foreground: #ffffff;
+
+  --accent: #ffb900;
+  --accent-foreground: #461901;
+  --accent-soft: #fef3c6;
+  --accent-soft-foreground: #973c00;
+
+  --success: #007a55;
+  --danger: #e7000b;
+  --danger-soft: #fef2f2;
+
+  --sidebar: #A876E6;
+  --sidebar-foreground: #ffffff;
+  --sidebar-hover: #314158;
+  --sidebar-active: #45556c;
+}
+
+.dark {
+  --background: #020618;
+  --surface: #0f172b;
+
+  --foreground: #f8fafc;
+  --muted: #90a1b9;
+
+  --border: #1d293d;
+  --input: #314158;
+
+  --primary: #7c86ff;
+  --primary-hover: #a3b3ff;
+  --primary-foreground: #1e1a4d;
+
+  --accent: #ffb900;
+  --accent-foreground: #461901;
+  --accent-soft: #461901;
+  --accent-soft-foreground: #ffd230;
+
+  --success: #00d492;
+  --danger: #ff6467;
+  --danger-soft: #460809;
+
+  --sidebar: #0f172b;
+  --sidebar-foreground: #f8fafc;
+  --sidebar-hover: #1d293d;
+  --sidebar-active: #314158;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-soft-foreground: var(--accent-soft-foreground);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-hover: var(--sidebar-hover);
+  --color-sidebar-active: var(--sidebar-active);
+}
+
 body {
-  @apply bg-amber-50 text-indigo-950;
+  @apply bg-background text-foreground antialiased;
 }
